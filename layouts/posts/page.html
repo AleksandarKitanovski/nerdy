@@ -70,7 +70,7 @@
     (dict "label" ":")
     (dict "tag" "a" "label" (printf "~/%s" $section) "href" (relURL (printf "%s/" $section)) "class" "text-accent-cyan transition-colors hover:underline")
     (dict "label" "/")
-    (dict "label" ($subject | humanize) "class" "text-accent-purple")
+    (dict "label" $subject "class" "text-accent-purple")
     (dict "label" "/")
     (dict "tag" "a" "label" $topic "href" (relURL (printf "%s/#%s" $section $currentSidebarTopicID)) "class" "text-accent-amber transition-colors hover:underline")
   }}
