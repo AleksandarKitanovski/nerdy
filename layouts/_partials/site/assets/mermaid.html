@@ -2,11 +2,144 @@
   <script type="module">
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 
+    // "nerdy" theme: Mermaid's `base` theme tuned to the site palette
+    // (slate surfaces, cyan/purple/emerald/amber accents). Mermaid derives
+    // colors with khroma, so values must be hex, not oklch.
+    const fontFamily =
+      'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
+
+    const nerdyDark = {
+      darkMode: true,
+      fontFamily,
+      fontSize: "14px",
+      background: "#020617",
+
+      primaryColor: "#0b1426",
+      primaryBorderColor: "#22d3ee",
+      primaryTextColor: "#e2e8f0",
+      secondaryColor: "#1a1033",
+      secondaryBorderColor: "#c084fc",
+      secondaryTextColor: "#e9d5ff",
+      tertiaryColor: "#06201c",
+      tertiaryBorderColor: "#34d399",
+      tertiaryTextColor: "#d1fae5",
+
+      mainBkg: "#0b1426",
+      nodeBorder: "#22d3ee",
+      nodeTextColor: "#e2e8f0",
+      textColor: "#cbd5e1",
+      titleColor: "#f1f5f9",
+      lineColor: "#64748b",
+      defaultLinkColor: "#64748b",
+      edgeLabelBackground: "#0f172a",
+      clusterBkg: "#0a1122",
+      clusterBorder: "#334155",
+
+      noteBkgColor: "#1f1a0a",
+      noteBorderColor: "#fbbf24",
+      noteTextColor: "#fde68a",
+
+      actorBkg: "#0b1426",
+      actorBorder: "#22d3ee",
+      actorTextColor: "#e2e8f0",
+      actorLineColor: "#475569",
+      signalColor: "#94a3b8",
+      signalTextColor: "#cbd5e1",
+      labelBoxBkgColor: "#0f172a",
+      labelBoxBorderColor: "#334155",
+      labelTextColor: "#e2e8f0",
+      loopTextColor: "#94a3b8",
+      activationBkgColor: "#132033",
+      activationBorderColor: "#22d3ee",
+      sequenceNumberColor: "#020617",
+
+      errorBkgColor: "#2a0f14",
+      errorTextColor: "#fda4af",
+
+      pie1: "#22d3ee",
+      pie2: "#c084fc",
+      pie3: "#34d399",
+      pie4: "#fbbf24",
+      pie5: "#60a5fa",
+      pie6: "#f472b6",
+      pie7: "#a3e635",
+      pie8: "#fb923c",
+      pieStrokeColor: "#020617",
+      pieOuterStrokeColor: "#334155",
+      pieTitleTextColor: "#f1f5f9",
+      pieSectionTextColor: "#020617",
+      pieLegendTextColor: "#cbd5e1",
+    };
+
+    const nerdyLight = {
+      darkMode: false,
+      fontFamily,
+      fontSize: "14px",
+      background: "#f8fafc",
+
+      primaryColor: "#ffffff",
+      primaryBorderColor: "#0e7490",
+      primaryTextColor: "#1e293b",
+      secondaryColor: "#faf5ff",
+      secondaryBorderColor: "#7e22ce",
+      secondaryTextColor: "#3b0764",
+      tertiaryColor: "#ecfdf5",
+      tertiaryBorderColor: "#047857",
+      tertiaryTextColor: "#064e3b",
+
+      mainBkg: "#ffffff",
+      nodeBorder: "#0e7490",
+      nodeTextColor: "#1e293b",
+      textColor: "#334155",
+      titleColor: "#0f172a",
+      lineColor: "#64748b",
+      defaultLinkColor: "#64748b",
+      edgeLabelBackground: "#f1f5f9",
+      clusterBkg: "#f1f5f9",
+      clusterBorder: "#cbd5e1",
+
+      noteBkgColor: "#fffbeb",
+      noteBorderColor: "#b45309",
+      noteTextColor: "#78350f",
+
+      actorBkg: "#ffffff",
+      actorBorder: "#0e7490",
+      actorTextColor: "#1e293b",
+      actorLineColor: "#94a3b8",
+      signalColor: "#475569",
+      signalTextColor: "#334155",
+      labelBoxBkgColor: "#f1f5f9",
+      labelBoxBorderColor: "#cbd5e1",
+      labelTextColor: "#1e293b",
+      loopTextColor: "#475569",
+      activationBkgColor: "#ecfeff",
+      activationBorderColor: "#0e7490",
+      sequenceNumberColor: "#ffffff",
+
+      errorBkgColor: "#fff1f2",
+      errorTextColor: "#be123c",
+
+      pie1: "#0e7490",
+      pie2: "#7e22ce",
+      pie3: "#047857",
+      pie4: "#b45309",
+      pie5: "#1d4ed8",
+      pie6: "#be185d",
+      pie7: "#4d7c0f",
+      pie8: "#c2410c",
+      pieStrokeColor: "#ffffff",
+      pieOuterStrokeColor: "#cbd5e1",
+      pieTitleTextColor: "#0f172a",
+      pieSectionTextColor: "#ffffff",
+      pieLegendTextColor: "#334155",
+    };
+
     const root = document.documentElement;
     const render = async () => {
       mermaid.initialize({
         startOnLoad: false,
-        theme: root.classList.contains("dark") ? "dark" : "default",
+        theme: "base",
+        themeVariables: root.classList.contains("dark") ? nerdyDark : nerdyLight,
       });
       const nodes = document.querySelectorAll(".mermaid[data-mermaid-code]");
       nodes.forEach((el) => {
