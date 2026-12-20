@@ -1,0 +1,35 @@
+{{ if .Store.Get "hasMermaid" }}
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    const root = document.documentElement;
+    const render = async () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: root.classList.contains("dark") ? "dark" : "default",
+      });
+      const nodes = document.querySelectorAll(".mermaid[data-mermaid-code]");
+      nodes.forEach((el) => {
+        el.removeAttribute("data-processed");
+        el.textContent = el.dataset.mermaidCode;
+      });
+      await mermaid.run({ nodes });
+    };
+
+    // Re-render when the light/dark toggle flips the `dark` class.
+    let isDark = root.classList.contains("dark");
+    new MutationObserver(() => {
+      const nowDark = root.classList.contains("dark");
+      if (nowDark !== isDark) {
+        isDark = nowDark;
+        render();
+      }
+    }).observe(root, { attributes: true, attributeFilter: ["class"] });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", render);
+    } else {
+      render();
+    }
+  </script>
+{{ end }}

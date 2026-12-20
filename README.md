@@ -14,6 +14,7 @@ The demo site also serves as the documentation site.
 - Group posts by subject, topic, and series.
 - Data-driven configuration.
 - Light and dark theme.
+- Mermaid diagrams from fenced `mermaid` code blocks, matched to the light/dark theme.
 
 ## Requirements
 

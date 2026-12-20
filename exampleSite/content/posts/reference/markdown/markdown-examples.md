@@ -116,6 +116,30 @@ npm run build
 hugo server --disableFastRender
 ```
 
+## Diagrams
+
+Fenced code blocks with the `mermaid` language render as [Mermaid](https://mermaid.js.org/) diagrams. They follow the light and dark theme toggle.
+
+````markdown
+```mermaid
+flowchart LR
+    A[Write post] --> B{Has diagram?}
+    B -->|Yes| C[Render with Mermaid]
+    B -->|No| D[Publish]
+    C --> D
+```
+````
+
+```mermaid
+flowchart LR
+    A[Write post] --> B{Has diagram?}
+    B -->|Yes| C[Render with Mermaid]
+    B -->|No| D[Publish]
+    C --> D
+```
+
+The Mermaid script loads only on pages that contain a `mermaid` code block.
+
 ## Tables
 
 | Element | Purpose | Example status |

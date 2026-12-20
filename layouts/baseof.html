@@ -12,5 +12,6 @@
       {{ block "main" . }}{{ end }}
     </main>
     {{ if and (not .IsHome) (not $isPostsSurface) }}{{ partial "site/footer.html" . }}{{ end }}
+    {{ partial "site/assets/mermaid.html" . }}
   </body>
 </html>

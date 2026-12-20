@@ -1,0 +1,4 @@
+{{- .Page.Store.Set "hasMermaid" true -}}
+<div class="mermaid not-prose my-6 flex justify-center" data-mermaid-code="{{ .Inner }}">
+  {{- .Inner | htmlEscape | safeHTML -}}
+</div>
